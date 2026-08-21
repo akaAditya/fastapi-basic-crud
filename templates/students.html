@@ -15,15 +15,27 @@
     <h2>👨‍💻 Registered Students List (Live from Cloud DB)</h2>
     <table>
         <tr>
+            <th>ID</th>
             <th>Name</th>
+            <th>Email</th>
             <th>Age</th>
             <th>Course</th>
+            <th>City</th>
+            <th>Score</th>
+            <th>Created At</th>
+            <th>Active</th>
         </tr>
         {% for student in students %} 
         <tr>
+            <td>{{ student._id }}</td>
             <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
             <td>{{ student.age }}</td>
             <td>{{ student.course }}</td>
+            <td>{{ student.city }}</td>
+            <td>{{ student.score }}</td>
+            <td>{{ student.created_at }}</td>
+            <td>{{ student.is_active }}</td>
         </tr>
         {% endfor %}
     </table>

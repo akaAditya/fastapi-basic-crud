@@ -3,3 +3,10 @@ uvicorn[standard]
 motor
 pydantic-settings
 pymongo[srv]
+python-dotenv
+passlib[argon2]
+PyJWT
+email-validator
+argon2-cffi
+jinja2
+kafka-python

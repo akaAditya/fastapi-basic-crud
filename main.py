@@ -1,8 +1,10 @@
-from fastapi import FastAPI, Request
-from routes.students_routes import router as student_router
-from routes.auth_routes import router as auth_router
-from fastapi.middleware.cors import CORSMiddleware
 import time
+
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+
+from routes.auth_routes import router as auth_router
+from routes.students_routes import router as student_router
 
 
 app = FastAPI(
@@ -18,7 +20,7 @@ origin = [
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origin=origin,
+    allow_origins=origin,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
