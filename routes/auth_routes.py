@@ -3,6 +3,7 @@ from config.db import db
 from models.user_schemas import UserRegisterRequest, UserLoginRequest
 from config.security import get_password_hash, create_access_token, verify_password
 
+
 router = APIRouter(prefix="/auth", tags=["Authentication & Security"])
 
 user_collection = db["users"]
@@ -13,7 +14,7 @@ async def register_user(user_data: UserRegisterRequest):
     existing_user= await user_collection.find_one({"email": user_data.email})
 
     if existing_user:
-        return HTTPException(status_code=400, detail="email already exist")
+        raise HTTPException(status_code=400, detail="email already exist")
     
     hashed_password= get_password_hash(user_data.password)
     print(user_data)
@@ -31,14 +32,14 @@ async def login_user(login_data: UserLoginRequest):
     user= await user_collection.find_one({"email": login_data.email})
 
     if not user:
-        return HTTPException(status_code=400, detail="wrong email or password")
+        raise HTTPException(status_code=400, detail="wrong email or password")
     
     is_password_correct=verify_password(login_data.password, user["password"])
 
     print("checking password:::::::", login_data.password, user["password"])
 
     if not is_password_correct:
-        return HTTPException(status_code=400, detail="wrong email or password")
+        raise HTTPException(status_code=400, detail="wrong email or password")
     
     token_payload={
         "sub": str(user["_id"]),
